@@ -1,0 +1,6 @@
+{
+  "name": "Burden of Revenge",
+  "description": "Official website for Burden of Revenge, a atmospheric narrative action horror game developed by Saltium Games. Wishlist on Steam, watch trailers, explore media, and view news.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

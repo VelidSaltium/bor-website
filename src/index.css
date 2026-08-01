@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #2e4a21;
+  --color-brand-hover: #213717;
+  --color-brand-light: #446a33;
+  --color-brand-pale: #a2c490;
+  --color-brand-dark: #192a12;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6, .font-serif {
+    font-family: 'Cinzel', serif;
+  }
+
+  ::selection {
+    background-color: #2e4a21 !important;
+    color: #ffffff !important;
+  }
+
+  ::-moz-selection {
+    background-color: #2e4a21 !important;
+    color: #ffffff !important;
+  }
+
+  *::selection {
+    background-color: #2e4a21 !important;
+    color: #ffffff !important;
+  }
+
+  *::-moz-selection {
+    background-color: #2e4a21 !important;
+    color: #ffffff !important;
+  }
+}
+
