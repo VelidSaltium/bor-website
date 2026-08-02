@@ -3,8 +3,8 @@ import { Award, Gamepad2, ExternalLink } from 'lucide-react';
 import { Language } from '../types';
 import { GAME_METADATA } from '../data/gameData';
 
-const MAIN_LOGO_URL = "https://i.ibb.co/tp53k8xs/Library-Logo.png";
-const BMFTR_LOGO_URL = "https://static.saltiumgames.com/resources/BOR/BMFTR_englisch_gefoerdert_durch.jpg";
+const MAIN_LOGO_URL = "/assets/remote/main-logo.webp";
+const BMFTR_LOGO_URL = "/assets/remote/bmftr.webp";
 
 interface FooterProps {
   lang: Language;
@@ -188,7 +188,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                 </span>
                 <div className="px-4 py-3 rounded-xl bg-zinc-900/80 border border-zinc-800 group-hover:border-[#8d9e64]/60 flex items-center justify-center min-w-[140px] sm:min-w-[155px] h-20 relative z-10 transition-all group-hover:scale-105">
                   <img
-                    src="https://serapion.net/storage/media/serapion-logo-full.svg"
+                    src="/assets/remote/serapion-logo.svg"
                     alt="Serapion Logo"
                     referrerPolicy="no-referrer"
                     className="h-10 sm:h-12 w-auto object-contain brightness-0 invert filter drop-shadow-[0_0_6px_rgba(255,255,255,0.4)] transition-transform"
@@ -211,7 +211,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
                 </span>
                 <div className="px-4 py-3 rounded-xl bg-zinc-900/80 border border-zinc-800 group-hover:border-[#8d9e64]/60 flex items-center justify-center min-w-[140px] sm:min-w-[155px] h-20 relative z-10 transition-all group-hover:scale-105">
                   <img
-                    src="https://static.saltiumgames.com/resources/saltium-games-logo.webp"
+                    src="/assets/remote/saltium-games-logo-local.webp"
                     alt="Saltium Games Logo"
                     referrerPolicy="no-referrer"
                     className="h-12 sm:h-14 w-auto object-contain filter drop-shadow-[0_0_8px_rgba(141,158,100,0.35)] transition-transform"

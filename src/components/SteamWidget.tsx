@@ -2,7 +2,7 @@ import React from 'react';
 import { Gamepad2, ExternalLink, CheckCircle } from 'lucide-react';
 import { Language } from '../types';
 import { GAME_METADATA } from '../data/gameData';
-const MAIN_LOGO_URL = "https://i.ibb.co/tp53k8xs/Library-Logo.png";
+const MAIN_LOGO_URL = "/assets/remote/main-logo.webp";
 
 interface SteamWidgetProps {
   lang: Language;

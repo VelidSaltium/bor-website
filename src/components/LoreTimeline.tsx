@@ -3,6 +3,7 @@ import { Language } from '../types';
 
 interface LoreTimelineProps {
   lang: Language;
+  onExploreLoreArchive: () => void;
 }
 
 /* =========================================================================
@@ -10,13 +11,15 @@ interface LoreTimelineProps {
    ========================================================================= */
 export const LORE_IMAGES = {
   // Section Background Image
-  sectionBg: "https://i.ibb.co/TJ8hxfD/temple-bg-1.png",
+  sectionBg: "/assets/remote/lore-section-bg.webp",
 
   // Primary Composite Lore Artwork Image
-  loreMain: "https://i.ibb.co/KcxcP6MR/lore.png",
+  loreMain: "/assets/remote/lore-main.webp",
 };
 
-export const LoreTimeline: React.FC<LoreTimelineProps> = ({ lang }) => {
+const ENABLE_HOME_LORE_CTA = false;
+
+export const LoreTimeline: React.FC<LoreTimelineProps> = ({ lang, onExploreLoreArchive }) => {
   // Conflict Echoes Data
   const echoes = [
     {
@@ -247,7 +250,7 @@ export const LoreTimeline: React.FC<LoreTimelineProps> = ({ lang }) => {
                   
                   {/* Shrine Image */}
                   <img
-                    src="https://static.saltiumgames.com/resources/BOR/Shrine.png"
+                    src="/assets/remote/shrine.webp"
                     alt="Tempelheim Sacred Shrine"
                     referrerPolicy="no-referrer"
                     className="max-h-24 sm:max-h-28 w-auto object-contain relative z-10 filter drop-shadow-[0_0_18px_rgba(6,182,212,0.6)] hover:scale-105 transition-transform duration-300"
@@ -366,6 +369,17 @@ export const LoreTimeline: React.FC<LoreTimelineProps> = ({ lang }) => {
           </div>
 
         </div>
+
+        {ENABLE_HOME_LORE_CTA && (
+          <div className="mt-12 flex justify-center relative z-30">
+            <button
+              onClick={onExploreLoreArchive}
+              className="inline-flex items-center gap-2 rounded-full border border-[#8d9e64]/45 bg-zinc-950/80 px-6 py-3 text-xs sm:text-sm font-black uppercase tracking-[0.18em] text-[#d3deb8] shadow-lg shadow-[#8d9e64]/10 hover:bg-[#8d9e64]/10 hover:border-[#8d9e64] transition-all cursor-pointer"
+            >
+              <span>{lang === 'de' ? 'Mehr Lore entdecken' : 'Explore More Lore'}</span>
+            </button>
+          </div>
+        )}
 
       </div>
     </section>

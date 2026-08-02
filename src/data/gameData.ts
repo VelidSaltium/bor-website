@@ -1,9 +1,9 @@
 import { Screenshot, Devlog, Feature, SystemSpec, GameMetadata, Region, Character, MagicAbility, Boss, TimelineEvent } from '../types';
 
-import heroBannerImg from '../assets/images/burden_hero_banner_1785443878839.jpg';
-import screenshot1Img from '../assets/images/burden_screenshot_1_1785443891601.jpg';
-import screenshot2Img from '../assets/images/burden_screenshot_2_1785443905765.jpg';
-import screenshot3Img from '../assets/images/burden_screenshot_3_1785443918484.jpg';
+import heroBannerImg from '../assets/images/burden_hero_banner_1785443878839.webp';
+import screenshot1Img from '../assets/images/burden_screenshot_1_1785443891601.webp';
+import screenshot2Img from '../assets/images/burden_screenshot_2_1785443905765.webp';
+import screenshot3Img from '../assets/images/burden_screenshot_3_1785443918484.webp';
 
 export const GAME_METADATA: GameMetadata = {
   title: "Burden of Revenge",

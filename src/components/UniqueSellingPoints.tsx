@@ -2,7 +2,7 @@ import React from 'react';
 import { Sparkles, Compass, Shield, Zap, Flame } from 'lucide-react';
 import { Language } from '../types';
 
-const CAMP_BG = "https://static.saltiumgames.com/resources/BOR/camp-bg.png";
+const CAMP_BG = "/assets/remote/camp-bg.webp";
 
 interface UniqueSellingPointsProps {
   lang: Language;
@@ -17,7 +17,7 @@ export const UniqueSellingPoints: React.FC<UniqueSellingPointsProps> = ({ lang }
       titleDe: 'EINE LEBENDIGE NATUREPUNK-WELT',
       descEn: 'Handcrafted regions blend magical flora, ancient temples, Deerian ruins, and decaying magitech into a world built for discovery.',
       descDe: 'Handgefertigte Regionen verbinden magische Flora, uralte Tempel, imperiale Ruinen und zerfallende Magitech zu einer Welt erschaffen für Entdeckungen.',
-      image: "https://static.saltiumgames.com/resources/BOR/exploration.png",
+      image: "/assets/remote/exploration.webp",
       badgeEn: 'EXPLORATION',
       badgeDe: 'ERKUNDUNG',
       arcOffset: 'lg:translate-x-0', // Arc position 1
@@ -31,7 +31,7 @@ export const UniqueSellingPoints: React.FC<UniqueSellingPointsProps> = ({ lang }
       titleDe: 'EINE RACHE-REISE MIT GEWICHT',
       descEn: "Finn's pursuit of vengeance carries him through ancient magic, fragile loyalties, and a path where every step comes with a cost.",
       descDe: 'Finns Rachefeldzug führt ihn durch uralte Magie, zerbrechliche Loyalitäten und einen Pfad, auf dem jeder Schritt seinen Preis hat.',
-      image: "https://static.saltiumgames.com/resources/BOR/narrative.png",
+      image: "/assets/remote/narrative.webp",
       badgeEn: 'NARRATIVE',
       badgeDe: 'STORY',
       arcOffset: 'lg:translate-x-8 xl:translate-x-12', // Arc position 2 (curved out)
@@ -45,7 +45,7 @@ export const UniqueSellingPoints: React.FC<UniqueSellingPointsProps> = ({ lang }
       titleDe: 'MAGITECH-HANDSCHUH GAMEPLAY',
       descEn: "Finn's father's Gauntlet channels elemental Everseed powers across movement, combat, exploration, and environmental puzzle-solving.",
       descDe: 'Der Handschuh von Finns Vater kanalisiert elementare Everseed-Kräfte für Fortbewegung, Kampf, Erkundung und Umwelt-Rätsel.',
-      image: "https://static.saltiumgames.com/resources/BOR/magitech.png",
+      image: "/assets/remote/magitech.webp",
       badgeEn: 'GAUNTLET MAGIC',
       badgeDe: 'MAGITECH MAGIE',
       arcOffset: 'lg:translate-x-8 xl:translate-x-12', // Arc position 3 (curved out)
@@ -59,7 +59,7 @@ export const UniqueSellingPoints: React.FC<UniqueSellingPointsProps> = ({ lang }
       titleDe: 'RÄTSEL-KOMBINIERTE BEGEGNUNGEN',
       descEn: 'Major encounters blend movement, timing, combat, environmental logic, and Gauntlet abilities beyond combat alone.',
       descDe: 'Bedeutende Kämpfe verbinden Bewegung, Timing, Kampf, Umweltlogik und Handschuh-Fähigkeiten weit über bloßen Kampf hinaus.',
-      image: "https://static.saltiumgames.com/resources/BOR/boss.png",
+      image: "/assets/remote/boss.webp",
       badgeEn: 'BOSS COMBAT & PUZZLES',
       badgeDe: 'BOSS-KÄMPFE & RÄTSEL',
       arcOffset: 'lg:translate-x-0', // Arc position 4
@@ -164,6 +164,7 @@ export const UniqueSellingPoints: React.FC<UniqueSellingPointsProps> = ({ lang }
                           className="w-full h-full object-cover object-left filter brightness-105 contrast-105 group-hover:scale-105 transition-transform duration-700"
                         />
                         {/* Rightward Fade Gradient into #121f1a */}
+                        <div className="absolute inset-0 bg-zinc-950/55 sm:bg-transparent" />
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#121f1a]/60 to-[#121f1a]" />
                         <div className="absolute inset-0 bg-gradient-to-b from-[#121f1a]/30 via-transparent to-[#121f1a]/40" />
                       </div>

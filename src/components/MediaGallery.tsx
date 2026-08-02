@@ -9,7 +9,7 @@ interface MediaGalleryProps {
 
 const GALLERY_IMAGES = Array.from({ length: 12 }, (_, i) => ({
   id: i + 1,
-  url: `https://static.saltiumgames.com/resources/BOR/gallery/${i + 1}.jpg`,
+  url: `/assets/remote/gallery-${i + 1}.webp`,
 }));
 
 export const MediaGallery: React.FC<MediaGalleryProps> = () => {

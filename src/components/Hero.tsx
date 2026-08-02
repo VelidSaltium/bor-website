@@ -1,11 +1,13 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Play, Gamepad2 } from 'lucide-react';
 import { Language } from '../types';
 import { GAME_METADATA } from '../data/gameData';
-import heroBannerImg from '../assets/images/burden_hero_banner_1785443878839.jpg';
+import heroIntroImg from '../assets/images/hero-img.webp';
 
-const MAIN_LOGO_URL = "https://i.ibb.co/tp53k8xs/Library-Logo.png";
-const BADGE_SYMBOL_URL = "https://i.ibb.co/3mk0gnc3/SYMBOL.png";
+const MAIN_LOGO_URL = "/assets/remote/main-logo.webp";
+const HERO_VIDEO_URL = "https://static.saltiumgames.com/resources/BOR/bor-featured.mp4";
+const HERO_INTRO_DURATION_MS = 3500;
+const HERO_BACKGROUND_SHIFT_X = '0px';
 
 interface HeroProps {
   lang: Language;
@@ -13,37 +15,55 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ lang, onOpenTrailer }) => {
+  const [showIntroImage, setShowIntroImage] = useState(true);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      if (videoRef.current) {
+        videoRef.current.currentTime = 0;
+        void videoRef.current.play().catch(() => {});
+      }
+      setShowIntroImage(false);
+    }, HERO_INTRO_DURATION_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+  const mediaStyle = {
+    objectPosition: `calc(50% + ${HERO_BACKGROUND_SHIFT_X}) center`,
+  };
+
   return (
     <section id="hero" className="relative min-h-screen w-full flex flex-col justify-center items-center overflow-hidden bg-zinc-950 pt-24 pb-12">
-      {/* Background MP4 Video with Pure Neutral Dark Gradients (No color overlays!) */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <video
-          src="https://static.saltiumgames.com/resources/BOR/bor-featured.mp4"
-          autoPlay
+          ref={videoRef}
+          src={HERO_VIDEO_URL}
           muted
           loop
           playsInline
-          className="absolute top-1/2 left-1/2 w-full h-full min-w-full min-h-full -translate-x-1/2 -translate-y-1/2 object-cover opacity-85 filter brightness-105 contrast-110 pointer-events-none"
+          preload="auto"
+          poster={heroIntroImg}
+          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-[1600ms] ease-out ${showIntroImage ? 'opacity-0' : 'opacity-85'} filter brightness-105 contrast-110`}
+          style={mediaStyle}
         />
-        {/* Subtle Static Fallback Image Overlay */}
+
         <img
-          src={heroBannerImg}
-          alt="Burden of Revenge Ambient Background"
-          className="absolute inset-0 w-full h-full object-cover opacity-15 -z-10"
+          src={heroIntroImg}
+          alt="Burden of Revenge Hero Intro"
+          className={`absolute inset-0 w-full h-full object-cover pointer-events-none transition-opacity duration-[1600ms] ease-out ${showIntroImage ? 'opacity-100' : 'opacity-0'}`}
+          style={mediaStyle}
         />
-        
-        {/* Enhanced Dark Neutral Overlays for Video Contrast */}
+
         <div className="absolute inset-0 bg-zinc-950/40 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-zinc-950/85 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-zinc-950/80 via-transparent to-zinc-950/80 pointer-events-none" />
       </div>
 
-      {/* Hero Content Box */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 text-center my-auto flex flex-col items-center">
-        {/* Featured Main Game Title Logo */}
         <div className="relative mx-auto max-w-2xl sm:max-w-3xl mb-4 group cursor-default">
           <div className="absolute -inset-8 bg-[#8d9e64]/25 rounded-full blur-3xl opacity-90 animate-pulse pointer-events-none" style={{ animationDuration: '4s' }} />
-          
+
           <img
             src={MAIN_LOGO_URL}
             alt="Burden of Revenge Official Title Logo"
@@ -52,9 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenTrailer }) => {
           />
         </div>
 
-        {/* High-Impact Cinematic Punchline */}
         <div className="mt-2 sm:mt-4 flex flex-col items-center max-w-2xl mx-auto">
-          {/* Subtle Decorative Divider */}
           <div className="flex items-center justify-center gap-3 my-2 w-full">
             <span className="h-[1.5px] w-12 sm:w-20 bg-gradient-to-r from-transparent via-[#8d9e64] to-[#8d9e64]" />
             <span className="w-2 h-2 rotate-45 border border-[#a4b57a] bg-[#4e5b32] flex-shrink-0" />
@@ -73,15 +91,13 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenTrailer }) => {
             )}
           </h2>
 
-          {/* Short Sub-punchline - Matching font style */}
           <p className="mt-3 text-sm sm:text-base md:text-lg text-[#a4b57a] font-serif font-bold tracking-wider max-w-xl drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-            {lang === 'de' 
+            {lang === 'de'
               ? 'Ein immersiver 3D-Action-Adventure-Rätsel-Platformer in einem atmosphärischen Naturepunk-Universum.'
               : 'An immersive 3D action-adventure puzzle platformer set in an atmospheric naturepunk universe.'}
           </p>
         </div>
 
-        {/* Main CTA Buttons: Sleek & High-Impact */}
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md sm:max-w-none">
           <a
             href={GAME_METADATA.steamUrl}
