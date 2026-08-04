@@ -56,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const navLinks = [
     { type: 'section', key: 'hero', href: '#hero', labelEn: 'Home', labelDe: 'Home' },
-    { type: 'section', key: 'usp', href: '#usp', labelEn: 'About', labelDe: '�ber das Spiel' },
+    { type: 'section', key: 'usp', href: '#usp', labelEn: 'About', labelDe: 'Über das Spiel' },
     { type: 'section', key: 'timeline', href: '#timeline', labelEn: 'Universe / Lore', labelDe: 'Universum / Lore' },
     { type: 'section', key: 'character', href: '#character', labelEn: 'Finn Goldenhorn', labelDe: 'Hauptfigur' },
     { type: 'section', key: 'gallery', href: '#gallery', labelEn: 'Gallery', labelDe: 'Galerie' },

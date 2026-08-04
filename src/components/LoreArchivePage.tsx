@@ -79,8 +79,8 @@ const buildTimelineEntry = (event: TimelineEvent): LoreEntry => ({
   ],
   contentDe: [
     event.descriptionDe,
-    `${event.keyFigure} stehen im Zentrum dieses Wendepunkts, und ${event.location} bleibt einer der klarsten Anker, um zu verstehen, wie der Konflikt Tempelheim ver�ndert hat.`,
-    `Dieser Archiveintrag bleibt bewusst spoilerarm, bewahrt aber das politische und emotionale Gewicht von ${event.eraDe.toLowerCase()} f�r alle, die mehr Weltkontext m�chten.`,
+    `${event.keyFigure} stehen im Zentrum dieses Wendepunkts, und ${event.location} bleibt einer der klarsten Anker, um zu verstehen, wie der Konflikt Tempelheim verändert hat.`,
+    `Dieser Archiveintrag bleibt bewusst spoilerarm, bewahrt aber das politische und emotionale Gewicht von ${event.eraDe.toLowerCase()} für alle, die mehr Weltkontext möchten.`,
   ],
   metaEn: [event.year, event.location, event.keyFigure],
   metaDe: [event.year, event.location, event.keyFigure],
@@ -103,8 +103,8 @@ const buildRegionEntry = (region: Region): LoreEntry => ({
   ],
   contentDe: [
     region.storyRoleDe,
-    `Biom und Atmosph�re: ${region.biomeDe}`,
-    `Wichtige Orte sind ${region.locationsDe.join(', ')}. Die Region ist mit ${region.associatedEverseed} verbunden und tr�gt eine ${region.colorTheme}-Farbidentit�t.`,
+    `Biom und Atmosphäre: ${region.biomeDe}`,
+    `Wichtige Orte sind ${region.locationsDe.join(', ')}. Die Region ist mit ${region.associatedEverseed} verbunden und trägt eine ${region.colorTheme}-Farbidentität.`,
   ],
   metaEn: [region.otherNames, region.associatedEverseed, region.colorTheme],
   metaDe: [region.otherNames, region.associatedEverseed, region.colorTheme],
@@ -197,7 +197,7 @@ export const LoreArchivePage: React.FC<LoreArchivePageProps> = ({ lang, activeTa
           </h1>
           <p className="mt-4 text-zinc-300 text-sm sm:text-base leading-relaxed max-w-3xl">
             {lang === 'de'
-              ? 'Ein erweiterter Lore-Bereich mit Weltgeschichte, Bloomforge-War-Kontext, Figuren�bersicht und einem interaktiven Grundger�st f�r die sp�tere Weltkarte.'
+              ? 'Ein erweiterter Lore-Bereich mit Weltgeschichte, Bloomforge-War-Kontext, Figurenübersicht und einem interaktiven Grundgerüst für die spätere Weltkarte.'
               : 'An expanded lore destination for world history, Bloomforge War context, character dossiers, and an interactive foundation for the future world map.'}
           </p>
         </div>

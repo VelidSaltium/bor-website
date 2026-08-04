@@ -169,6 +169,10 @@ export function App() {
   const [loreReturnSection, setLoreReturnSection] = useState<HomeSection>('timeline');
   const isApplyingLocationRef = useRef(false);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const syncUrl = (route: RouteState, replace = false) => {
     const targetUrl = buildUrl(route);
     const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;

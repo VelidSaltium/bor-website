@@ -82,11 +82,11 @@ export const Hero: React.FC<HeroProps> = ({ lang, onOpenTrailer }) => {
           <h2 className="text-base sm:text-xl md:text-2xl font-serif font-extrabold uppercase tracking-widest text-[#e2e8d0] drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] leading-relaxed">
             {lang === 'de' ? (
               <>
-                EINE <span className="text-[#a4b57a] font-black drop-shadow-[0_0_10px_rgba(164,181,122,0.6)]">WELT</span> ZUM ENTDECKEN. EIN <span className="text-cyan-400 font-black drop-shadow-[0_0_10px_rgba(34,211,238,0.6)]">HANDSCHUH</span> ZUM FÜHREN. EINE <span className="text-amber-400 font-black drop-shadow-[0_0_10px_rgba(251,191,36,0.6)]">BÜRDE</span> ZUM TRAGEN.
+                EINE <span className="text-[#a4b57a] font-black drop-shadow-[0_0_10px_rgba(164,181,122,0.6)]">FANTASY-WELT</span> ZUM ENTDECKEN. EIN <span className="text-cyan-400 font-black drop-shadow-[0_0_10px_rgba(34,211,238,0.6)]">MÄCHTIGER MAGISCHER HANDSCHUH</span> ZUM FÜHREN. EINE <span className="text-amber-400 font-black drop-shadow-[0_0_10px_rgba(251,191,36,0.6)]">BÜRDE</span> ZUM TRAGEN.
               </>
             ) : (
               <>
-                A <span className="text-[#a4b57a] font-black drop-shadow-[0_0_10px_rgba(164,181,122,0.6)]">WORLD</span> TO UNCOVER. A <span className="text-cyan-400 font-black drop-shadow-[0_0_10px_rgba(34,211,238,0.6)]">GAUNTLET</span> TO WIELD. A <span className="text-amber-400 font-black drop-shadow-[0_0_10px_rgba(251,191,36,0.6)]">BURDEN</span> TO BEAR.
+                A <span className="text-[#a4b57a] font-black drop-shadow-[0_0_10px_rgba(164,181,122,0.6)]">FANTASY WORLD</span> TO UNCOVER. A <span className="text-cyan-400 font-black drop-shadow-[0_0_10px_rgba(34,211,238,0.6)]">POWERFUL MAGIC GAUNTLET</span> TO WIELD. A <span className="text-amber-400 font-black drop-shadow-[0_0_10px_rgba(251,191,36,0.6)]">BURDEN</span> TO BEAR.
               </>
             )}
           </h2>

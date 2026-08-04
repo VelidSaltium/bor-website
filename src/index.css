@@ -38,3 +38,19 @@
   }
 }
 
+
+@layer base {
+  html[lang='de'] body {
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  html[lang='de'] h1,
+  html[lang='de'] h2,
+  html[lang='de'] h3,
+  html[lang='de'] h4,
+  html[lang='de'] h5,
+  html[lang='de'] h6,
+  html[lang='de'] .font-serif {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+}

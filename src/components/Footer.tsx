@@ -2,9 +2,11 @@ import React from 'react';
 import { Award, Gamepad2, ExternalLink } from 'lucide-react';
 import { Language } from '../types';
 import { GAME_METADATA } from '../data/gameData';
+import bmftrDeLogo from '../assets/images/BMFTR_de_Web_RGB_gef_durch.png';
+import bmftrEnLogo from '../assets/images/BMFTR_en_Web_RGB_gef_durch.png';
 
 const MAIN_LOGO_URL = "/assets/remote/main-logo.webp";
-const BMFTR_LOGO_URL = "/assets/remote/bmftr.webp";
+
 
 interface FooterProps {
   lang: Language;
@@ -67,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
             {/* BMFTR Logo */}
             <div className="shrink-0 flex items-center justify-center max-w-[320px] sm:max-w-[380px]">
               <img
-                src={BMFTR_LOGO_URL}
+                src={lang === 'de' ? bmftrDeLogo : bmftrEnLogo}
                 alt="Gefördert durch das Bundesministerium für Forschung, Technologie und Raumfahrt"
                 referrerPolicy="no-referrer"
                 className="w-full h-auto object-contain max-h-32 select-none"
