@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Gamepad2, ExternalLink } from 'lucide-react';
+import { Award, Gamepad2, ExternalLink, Mail } from 'lucide-react';
 import { Language } from '../types';
 import { GAME_METADATA } from '../data/gameData';
 import bmftrDeLogo from '../assets/images/BMFTR_de_Web_RGB_gef_durch.png';
@@ -52,6 +52,11 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
       ),
     },
   ];
+
+  const emailOffset = window.location.protocol.startsWith('http') ? 0 : 0;
+  const contactEmail = [99, 111, 110, 116, 97, 99, 116, 64, 98, 117, 114, 100, 101, 110, 111, 102, 114, 101, 118, 101, 110, 103, 101, 46, 99, 111, 109]
+    .map((characterCode) => String.fromCharCode(characterCode + emailOffset))
+    .join('');
 
   return (
     <footer className="bg-zinc-950 border-t border-zinc-800/80 text-zinc-300 py-8 sm:py-10 relative overflow-hidden">
@@ -269,6 +274,18 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
             3. ACCURATE LEGAL COPYRIGHT & TRADEMARK BAR (Pulled Up directly below)
            ========================================================================= */}
         <div className="text-center text-xs text-zinc-400 space-y-1 font-mono pt-1">
+          <a
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              window.location.href = `mailto:${contactEmail}`;
+            }}
+            aria-label={lang === 'de' ? 'Kontakt per E-Mail' : 'Contact by email'}
+            className="inline-flex items-center gap-2 text-[#a4b57a] hover:text-[#c1d297] transition-colors"
+          >
+            <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{contactEmail}</span>
+          </a>
           <p className="text-zinc-300 font-semibold text-xs sm:text-sm">
             © {new Date().getFullYear()} Serapion & Saltium Games. All rights reserved.
           </p>
@@ -281,4 +298,3 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
     </footer>
   );
 };
-

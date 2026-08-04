@@ -10,6 +10,7 @@ import { MediaGallery } from './components/MediaGallery';
 import { BlogListPage } from './components/BlogListPage';
 import { BlogPostPage } from './components/BlogPostPage';
 import { Footer } from './components/Footer';
+import { Seo } from './components/Seo';
 import { TrailerModal } from './components/TrailerModal';
 import { DEVLOGS } from './data/gameData';
 
@@ -326,8 +327,17 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const selectedDevlog = DEVLOGS.find((log) => log.id === selectedDevlogId) ?? null;
+  const seoPath = buildUrl({
+    lang,
+    view: currentView,
+    section: activeSection,
+    devlogId: selectedDevlogId,
+    loreTab: activeLoreTab,
+  });
+
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-amber-500 selection:text-zinc-950 antialiased overflow-x-hidden">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-amber-500 selection:text-zinc-950 antialiased overflow-x-hidden">`n      <Seo lang={lang} path={seoPath} view={currentView} devlog={selectedDevlog} />
       <Navbar
         lang={lang}
         setLang={setLang}
